@@ -78,7 +78,7 @@ async function testOracleConnection() {
 
 async function fetchDemotableFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM INVENTORY i JOIN ITEM t ON i.INVENTORYID = t.INVENTORYID WHERE i.ACCOUNTID = 1');
+        const result = await connection.execute('SELECT * FROM DEMOTABLE');
         return result.rows;
     }).catch(() => {
         return [];
