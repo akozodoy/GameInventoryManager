@@ -64,5 +64,72 @@ router.get('/count-demotable', async (req, res) => {
     }
 });
 
+router.get('/inventory', async (req, res) => {
+    try {
+        const { id, select } = req.body;
+
+        // Validate the `id` parameter
+        if (!id) {
+            return res.status(400).json({ success: false, message: "Missing 'id' in request body." });
+        }
+
+        // Set default for `select` if undefined (default to all columns)
+        const defaultSelect = {
+            ID: true,
+            Name: true,
+            Rating: true,
+            Quantity: true,
+            Type: true,
+            GameID: true,
+            ShopName: true,
+            InventoryId: true
+        };
+
+        const finalSelect = select || defaultSelect;
+
+        // Fetch inventory
+        const InventoryRes = await appService.getInventory(id, finalSelect);
+
+        res.json({ success: true, data: InventoryRes });
+
+    } catch (error) {
+        console.error("Error fetching inventory:", error);
+        res.status(500).json({ success: false, message: "Internal server error." });
+    }
+});
+
+
+router.post("/insert-item", async (req, res) => {
+    const { accountId, item } = req.body;
+    const insertResult = await appService.insertItem(accountId, item);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.delete('/inventory/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (!id) {
+            return res.status(400).json({ success: false, message: "Missing 'id' in request parameters." });
+        }
+
+        const deleteResult = await appService.deleteInventoryItem(id);
+
+        if (deleteResult) {
+            res.json({ success: true, message: "Item deleted successfully." });
+        } else {
+            res.status(404).json({ success: false, message: "Item not found." });
+        }
+    } catch (error) {
+        console.error("Error deleting item:", error);
+        res.status(500).json({ success: false, message: "Internal server error." });
+    }
+});
+
+
 
 module.exports = router;

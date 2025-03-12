@@ -78,7 +78,7 @@ async function testOracleConnection() {
 
 async function fetchDemotableFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DEMOTABLE');
+        const result = await connection.execute('SELECT * FROM INVENTORY i JOIN ITEM t ON i.INVENTORYID = t.INVENTORYID WHERE i.ACCOUNTID = 1');
         return result.rows;
     }).catch(() => {
         return [];
@@ -142,11 +142,101 @@ async function countDemotable() {
     });
 }
 
+async function getInventory(id, select) {
+    return await withOracleDB(async (connection) => {
+        try {
+            // Dynamically build the SELECT columns based on the 'select' parameter
+            const columns = [];
+            
+            if (select.ID) columns.push("t.ID");
+            if (select.Name) columns.push("t.Name");
+            if (select.Rating) columns.push("t.Rating");
+            if (select.Quantity) columns.push("t.Quantity");
+            if (select.Type) columns.push("t.Type");
+            if (select.GameID) columns.push("t.GameID");
+            if (select.ShopName) columns.push("t.ShopName");
+            if (select.InventoryId) columns.push("t.InventoryId");
+
+            // Default to "*" if no columns are selected
+            const selectClause = columns.length > 0 ? columns.join(", ") : "*";
+
+            const result = await connection.execute(
+                `SELECT ${selectClause} 
+                 FROM INVENTORY i
+                 JOIN ITEM t ON i.INVENTORYID = t.INVENTORYID
+                 WHERE i.ACCOUNTID = :id`,
+                [id], // Bind parameter
+                { outFormat: oracledb.OUT_FORMAT_OBJECT }
+            );
+
+            return result.rows;
+        } catch (err) {
+            console.error("Error fetching inventory:", err);
+            return [];
+        }
+    });
+}
+
+
+async function insertItem(id, item) {
+    return await withOracleDB(async (connection) => {
+        try {
+            const { 
+                Name, 
+                Rating, 
+                Quantity, 
+                Type, 
+                GameID, 
+                ShopName, 
+                InventoryId 
+            } = item;
+
+            console.log(Name, Rating, Quantity, Type, GameID, ShopName, InventoryId);
+             
+            const result = await connection.execute(
+                `INSERT INTO Item(ID, Name, Rating, Quantity, Type, GameID, ShopName, InventoryId) 
+                VALUES (:id, :Name, :Rating, :Quantity, :Type, :GameID, :ShopName, :InventoryID)`,
+                [id, Name, Rating, Quantity, Type, GameID, ShopName, InventoryId],
+                { autoCommit: true }
+            );
+
+            return result.rowsAffected && result.rowsAffected > 0;
+
+        } catch (error) {
+            console.error("Insert Error:", error);
+            return false;
+        }
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteInventoryItem(id) {
+    try {
+        const result = await withOracleDB(async (connection) => {
+            return await connection.execute(
+                `DELETE FROM ITEM i WHERE i.Id = :id`,
+                [id],
+                { autoCommit: true }
+            );
+        });
+
+        return result.rowsAffected > 0;
+    } catch (error) {
+        console.error("Delete Error:", error);
+        throw error;
+    }
+}
+
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
     initiateDemotable, 
     insertDemotable, 
     updateNameDemotable, 
-    countDemotable
+    countDemotable,
+    getInventory,
+    insertItem,
+    deleteInventoryItem
 };
