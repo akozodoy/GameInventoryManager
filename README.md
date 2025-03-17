@@ -11,9 +11,9 @@ This database application aims to provide users with the ability to track popula
 
 ### Task Breakdown / Assignment:
 # Backend team:
-Val - INSERT, DELETE, PROJECTION, AGGREGATIONS, SUFFICIENT USER DATA
-Anastasiia - UPDATE, SELECTION, JOIN, DIVISION, Drop, Recreate, and Reload Tables, README
+- Val - INSERT, DELETE, PROJECTION, AGGREGATIONS, SUFFICIENT USER DATA
+- Anastasiia - UPDATE, SELECTION, JOIN, DIVISION, Drop, Recreate, and Reload Tables, README
 
 # Frontend:
-Thien - GUI and OTHER FEATURES
+- Thien - GUI and OTHER FEATURES
 Oracle (DB) <-> Backend <-> Frontend <-> User
