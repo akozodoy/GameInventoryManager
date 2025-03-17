@@ -8,3 +8,12 @@ Please include any additional information that will be useful to your TA in your
   
 ### Database Functionality:
 This database application aims to provide users with the ability to track popular items, monitor their quality, and stay updated on # # # pricing rates. Buyers can easily view seller ratings before making a purchase, ensuring they get the items they need from trusted sources. Additionally, users # have the option to rate sellers based on their experience, creating a reliable marketplace where both buyers and sellers can build trust and make decisions. 
+
+### Task Breakdown / Assignment:
+# Backend team:
+Val - INSERT, DELETE, PROJECTION, AGGREGATIONS, SUFFICIENT USER DATA
+Anastasiia - UPDATE, SELECTION, JOIN, DIVISION, Drop, Recreate, and Reload Tables, README
+
+# Frontend:
+Thien - GUI and OTHER FEATURES
+Oracle (DB) <-> Backend <-> Frontend <-> User
