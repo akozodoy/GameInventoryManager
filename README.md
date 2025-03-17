@@ -16,4 +16,4 @@ This database application aims to provide users with the ability to track popula
 
 # Frontend:
 - Thien - GUI and OTHER FEATURES
-Oracle (DB) <-> Backend <-> Frontend <-> User
+- Oracle (DB) <-> Backend <-> Frontend <-> User
